@@ -6,8 +6,8 @@ import {
 import { db } from './firebase';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 
-const playersDocRef = doc(db, 'mayon', 'players');
-const gamesDocRef = doc(db, 'mayon', 'games');
+const playersDocRef = doc(db, 'mahjong', 'players');
+const gamesDocRef = doc(db, 'mahjong', 'games');
 
 // ---------- helpers ----------
 
@@ -400,7 +400,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="mayon-app">
+      <div className="mahjong-app">
         <Styles />
         <div className="loading">Cargando registro…</div>
       </div>
@@ -408,13 +408,13 @@ export default function App() {
   }
 
   return (
-    <div className="mayon-app">
+    <div className="mahjong-app">
       <Styles />
       <header className="header">
         <div className="header-inner">
           <div className="brand">
             <Dices size={22} />
-            <h1>Registro de Mayón</h1>
+            <h1>Registro de Mahjong</h1>
           </div>
           <p className="subtitle">El historial de partidas de la familia, en un solo lugar</p>
         </div>
@@ -791,7 +791,7 @@ function Styles() {
       html, body, #root { height: 100%; }
       body { margin: 0; background: #F6F1E4; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
 
-      .mayon-app {
+      .mahjong-app {
         --felt: #1F3B2E;
         --felt-dark: #14261C;
         --gold: #C9962C;
@@ -810,11 +810,11 @@ function Styles() {
         margin: 0 auto;
         line-height: 1.45;
       }
-      .mayon-app *, .mayon-app *::before, .mayon-app *::after { box-sizing: border-box; }
-      .mayon-app button { font-family: inherit; cursor: pointer; }
-      .mayon-app button:focus-visible,
-      .mayon-app input:focus-visible,
-      .mayon-app select:focus-visible {
+      .mahjong-app *, .mahjong-app *::before, .mahjong-app *::after { box-sizing: border-box; }
+      .mahjong-app button { font-family: inherit; cursor: pointer; }
+      .mahjong-app button:focus-visible,
+      .mahjong-app input:focus-visible,
+      .mahjong-app select:focus-visible {
         outline: 2px solid var(--gold);
         outline-offset: 2px;
       }
@@ -902,9 +902,9 @@ function Styles() {
       .field-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 7px; }
       .hint { font-size: 12.5px; color: var(--danger-dark); margin: 0 0 8px; }
 
-      .mayon-app input[type="date"],
-      .mayon-app input[type="text"],
-      .mayon-app select {
+      .mahjong-app input[type="date"],
+      .mahjong-app input[type="text"],
+      .mahjong-app select {
         width: 100%;
         padding: 9px 11px;
         border: 1px solid var(--line);
