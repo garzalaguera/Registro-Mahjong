@@ -6,8 +6,8 @@ import {
 import { db } from './firebase';
 import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 
-const playersDocRef = doc(db, 'mahjong', 'players');
-const gamesDocRef = doc(db, 'mahjong', 'games');
+const playersDocRef = doc(db, 'mayon', 'players');
+const gamesDocRef = doc(db, 'mayon', 'games');
 
 // ---------- helpers ----------
 
@@ -44,11 +44,11 @@ function formatWeekLabel(start, end) {
   const sameMonth = start.getMonth() === end.getMonth();
   if (sameMonth) {
     const month = start.toLocaleDateString('es-MX', { month: 'long' });
-    return `${start.getDate()}\u2013${end.getDate()} de ${month} ${end.getFullYear()}`;
+    return `${start.getDate()}–${end.getDate()} de ${month} ${end.getFullYear()}`;
   }
   const sm = start.toLocaleDateString('es-MX', { month: 'short' }).replace('.', '');
   const em = end.toLocaleDateString('es-MX', { month: 'short' }).replace('.', '');
-  return `${start.getDate()} ${sm} \u2013 ${end.getDate()} ${em} ${end.getFullYear()}`;
+  return `${start.getDate()} ${sm} – ${end.getDate()} ${em} ${end.getFullYear()}`;
 }
 
 function getPeriodRange(mode, offset) {
@@ -113,7 +113,7 @@ function PeriodFilter({ mode, setMode, offset, setOffset }) {
     { v: 'todos', l: 'Todo' },
     { v: 'semana', l: 'Semana' },
     { v: 'mes', l: 'Mes' },
-    { v: 'anio', l: 'A\u00f1o' },
+    { v: 'anio', l: 'Año' },
   ];
   function changeMode(v) {
     setMode(v);
@@ -198,7 +198,7 @@ function GameForm({ players, initial, onSubmit, onCancel, onAddPlayer, submitLab
 
   function playerName(id) {
     const p = players.find((x) => x.id === id);
-    return p ? p.name : '\u2014';
+    return p ? p.name : '—';
   }
 
   return (
@@ -218,7 +218,7 @@ function GameForm({ players, initial, onSubmit, onCancel, onAddPlayer, submitLab
           Jugadores ({selected.length}/{type})
         </span>
         {notEnoughPlayers && (
-          <p className="hint">Agrega al menos {type} jugadores al cat\u00e1logo para poder registrar esta partida.</p>
+          <p className="hint">Agrega al menos {type} jugadores al catálogo para poder registrar esta partida.</p>
         )}
         <div className="chip-grid">
           {players.map((p) => {
@@ -257,7 +257,7 @@ function GameForm({ players, initial, onSubmit, onCancel, onAddPlayer, submitLab
 
       {selected.length === type && (
         <div className="field">
-          <span className="field-label">\u00bfQui\u00e9n gan\u00f3?</span>
+          <span className="field-label">¿Quién ganó?</span>
           <div className="chip-grid">
             {selected.map((id) => (
               <button
@@ -402,7 +402,7 @@ export default function App() {
     return (
       <div className="mayon-app">
         <Styles />
-        <div className="loading">Cargando registro\u2026</div>
+        <div className="loading">Cargando registro…</div>
       </div>
     );
   }
@@ -414,7 +414,7 @@ export default function App() {
         <div className="header-inner">
           <div className="brand">
             <Dices size={22} />
-            <h1>Registro de May\u00f3n</h1>
+            <h1>Registro de Mayón</h1>
           </div>
           <p className="subtitle">El historial de partidas de la familia, en un solo lugar</p>
         </div>
@@ -426,7 +426,7 @@ export default function App() {
             <HistoryIcon size={16} /> Historial
           </button>
           <button className={tab === 'estadisticas' ? 'active' : ''} onClick={() => setTab('estadisticas')}>
-            <BarChart2 size={16} /> Estad\u00edsticas
+            <BarChart2 size={16} /> Estadísticas
           </button>
         </nav>
       </header>
@@ -434,7 +434,7 @@ export default function App() {
       <main className="content">
         {loadError && (
           <p className="error-banner">
-            No se pudo conectar con la base de datos. Revisa la configuraci\u00f3n en src/firebase.js y las reglas de
+            No se pudo conectar con la base de datos. Revisa la configuración en src/firebase.js y las reglas de
             Firestore (ver README.md).
           </p>
         )}
@@ -473,7 +473,7 @@ function RegistrarTab({ players, onAddPlayer, onAddGame }) {
   return (
     <section className="card">
       <h2 className="section-title">Nueva partida</h2>
-      {savedFlash && <div className="flash">\u00a1Partida guardada!</div>}
+      {savedFlash && <div className="flash">¡Partida guardada!</div>}
       <GameForm
         key={formKey}
         players={players}
@@ -520,7 +520,7 @@ function HistorialTab({ players, games, playerName, onAddPlayer, onUpdateGame, o
       <PeriodFilter mode={periodMode} setMode={setPeriodMode} offset={periodOffset} setOffset={setPeriodOffset} />
 
       {filtered.length === 0 && (
-        <p className="empty-state">No hay partidas registradas con estos filtros todav\u00eda.</p>
+        <p className="empty-state">No hay partidas registradas con estos filtros todavía.</p>
       )}
 
       <ul className="game-list">
@@ -560,9 +560,9 @@ function HistorialTab({ players, games, playerName, onAddPlayer, onUpdateGame, o
               </div>
               {confirmDeleteId === g.id ? (
                 <div className="confirm-row">
-                  <span>\u00bfEliminar esta partida?</span>
+                  <span>¿Eliminar esta partida?</span>
                   <button className="btn btn-danger" onClick={() => { onDeleteGame(g.id); setConfirmDeleteId(null); }}>
-                    S\u00ed, eliminar
+                    Sí, eliminar
                   </button>
                   <button className="btn btn-ghost" onClick={() => setConfirmDeleteId(null)}>
                     Cancelar
@@ -669,7 +669,7 @@ function EstadisticasTab({ players, games, playerName }) {
 
   return (
     <section className="card">
-      <h2 className="section-title">Estad\u00edsticas</h2>
+      <h2 className="section-title">Estadísticas</h2>
 
       <div className="segmented view-switch">
         <button className={view === 'ranking' ? 'active' : ''} onClick={() => setView('ranking')} type="button">
@@ -687,7 +687,7 @@ function EstadisticasTab({ players, games, playerName }) {
 
       {view === 'ranking' && (
         <>
-          {ranking.length === 0 && <p className="empty-state">No hay partidas con estos filtros todav\u00eda.</p>}
+          {ranking.length === 0 && <p className="empty-state">No hay partidas con estos filtros todavía.</p>}
           <ol className="rank-list">
             {ranking.map((r, i) => (
               <li key={r.id} className="rank-row">
@@ -696,7 +696,7 @@ function EstadisticasTab({ players, games, playerName }) {
                   <div className="rank-name-line">
                     <span className="rank-name">{r.name}</span>
                     <span className="rank-detail">
-                      {r.wins} victorias \u00b7 {r.played} jugadas \u00b7 {r.pct}%
+                      {r.wins} victorias · {r.played} jugadas · {r.pct}%
                     </span>
                   </div>
                   <div className="rank-bar-track">
@@ -724,10 +724,10 @@ function EstadisticasTab({ players, games, playerName }) {
                   <div className="breakdown-row" key={r.id}>
                     <span className="breakdown-name">{r.name}</span>
                     <span className="breakdown-cell">
-                      {r.p3.played > 0 ? `${r.p3.wins}/${r.p3.played} \u00b7 ${r.p3.pct}%` : '\u2014'}
+                      {r.p3.played > 0 ? `${r.p3.wins}/${r.p3.played} · ${r.p3.pct}%` : '—'}
                     </span>
                     <span className="breakdown-cell">
-                      {r.p4.played > 0 ? `${r.p4.wins}/${r.p4.played} \u00b7 ${r.p4.pct}%` : '\u2014'}
+                      {r.p4.played > 0 ? `${r.p4.wins}/${r.p4.played} · ${r.p4.pct}%` : '—'}
                     </span>
                   </div>
                 ))}
@@ -752,7 +752,7 @@ function EstadisticasTab({ players, games, playerName }) {
           </div>
 
           {h2hPlayer && h2h.length === 0 && (
-            <p className="empty-state">A\u00fan no hay partidas de {playerName(h2hPlayer)} con estos filtros.</p>
+            <p className="empty-state">Aún no hay partidas de {playerName(h2hPlayer)} con estos filtros.</p>
           )}
 
           {h2hPlayer && h2h.length > 0 && (
@@ -760,9 +760,9 @@ function EstadisticasTab({ players, games, playerName }) {
               <div className="h2h-header">
                 <span>Contra</span>
                 <span>Juntos</span>
-                <span>Gan\u00f3 {playerName(h2hPlayer)}</span>
-                <span>Gan\u00f3 el otro</span>
-                <span>Gan\u00f3 alguien m\u00e1s</span>
+                <span>Ganó {playerName(h2hPlayer)}</span>
+                <span>Ganó el otro</span>
+                <span>Ganó alguien más</span>
               </div>
               {h2h.map((row) => (
                 <div className="h2h-row" key={row.id}>
